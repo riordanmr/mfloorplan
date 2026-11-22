@@ -523,7 +523,7 @@
 
     <script>
         // Version
-        const APP_VERSION = '0.7.4';
+        const APP_VERSION = '0.7.5';
 
         // Data storage
         let mapData = {
@@ -864,6 +864,7 @@
             });
             
             allBtn.addEventListener('click', () => {
+                clearSelectedLocation();
                 // Show all items
                 const allResults = [];
                 Object.entries(mapData.locationsByPart).forEach(([partLower, locations]) => {
@@ -906,6 +907,7 @@
 
         // Handle search input
         function handleSearch(query) {
+            clearSelectedLocation();
             state.currentSearch = query.toLowerCase().trim();
             clearHighlights();
             
@@ -1078,6 +1080,17 @@
                 }
             });
             state.highlightedLocations.clear();
+        }
+
+        // Clear selected location
+        function clearSelectedLocation() {
+            if (state.selectedLocation) {
+                const rect = state.svgElement.querySelector(`rect#${state.selectedLocation}`);
+                if (rect) {
+                    rect.classList.remove('selected');
+                }
+                state.selectedLocation = null;
+            }
         }
 
         // Show error message

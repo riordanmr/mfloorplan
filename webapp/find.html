@@ -523,7 +523,7 @@
 
     <script>
         // Version
-        const APP_VERSION = '0.7.5';
+        const APP_VERSION = '0.7.6';
 
         // Data storage
         let mapData = {
@@ -682,6 +682,19 @@
             
             // Mouse wheel zoom
             container.addEventListener('wheel', (e) => {
+                // Don't zoom if cursor is over scrollable overlay content
+                const overlay = document.getElementById('overlay');
+                if (overlay.classList.contains('active')) {
+                    const overlayRect = overlay.getBoundingClientRect();
+                    if (e.clientX >= overlayRect.left && e.clientX <= overlayRect.right &&
+                        e.clientY >= overlayRect.top && e.clientY <= overlayRect.bottom) {
+                        // Cursor is over overlay - scroll it instead of zooming map
+                        e.preventDefault();
+                        overlay.scrollTop += e.deltaY;
+                        return;
+                    }
+                }
+
                 e.preventDefault();
                 const rect = svg.getBoundingClientRect();
                 const x = e.clientX - rect.left;
@@ -896,6 +909,15 @@
             });
             
             overlayClose.addEventListener('click', closeOverlay);
+
+            // Handle scroll wheel on overlay to scroll results instead of zooming map
+            const overlay = document.getElementById('overlay');
+            overlay.addEventListener('wheel', (e) => {
+                // Only prevent default if overlay has scrollable content
+                if (overlay.scrollHeight > overlay.clientHeight) {
+                    e.preventDefault();
+                }
+            }, { passive: false });
             
             // Close overlay when clicking outside
             document.querySelector('.map-container').addEventListener('click', (e) => {
@@ -1069,6 +1091,9 @@
                 }
                 state.selectedLocation = null;
             }
+
+            // Clear all highlights
+            clearHighlights();
         }
 
         // Clear all highlights

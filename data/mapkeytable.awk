@@ -31,7 +31,7 @@ END {
 
     print "<style>"
     print "  .mapkey { border-collapse: collapse; table-layout: fixed; width: 100%; }"
-    print "  .mapkey td { min-width: 0; overflow: hidden; padding: .2em .6em; vertical-align: top; }"
+    print "  .mapkey td { min-width: 0; overflow: hidden; padding: .2em .8em; vertical-align: top; }"
     print "  .mapkey .entry { align-items: baseline; display: flex; min-width: 0; }"
     print "  .mapkey .name { min-width: 0; order: 1; overflow-wrap: anywhere; }"
     print "  .mapkey .entry::after {"

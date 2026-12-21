@@ -140,19 +140,23 @@
 
         .map-container {
             flex: 1;
+            width: 100%;
+            min-width: 0;
             position: relative;
             overflow: hidden;
             background: white;
         }
 
-        svg {
+        #mapSvg {
             display: block;
+            width: 100%;
+            height: auto;
             touch-action: none;
             cursor: grab;
             background: white;
         }
 
-        svg:active {
+        #mapSvg:active {
             cursor: grabbing;
         }
 
@@ -603,6 +607,11 @@
             const rootSvg = svgDoc.documentElement;
             svgContainer.setAttribute('width', rootSvg.getAttribute('width'));
             svgContainer.setAttribute('height', rootSvg.getAttribute('height'));
+            svgContainer.setAttribute(
+                'viewBox',
+                rootSvg.getAttribute('viewBox') ||
+                    `0 0 ${rootSvg.getAttribute('width')} ${rootSvg.getAttribute('height')}`
+            );
             svgContainer.setAttribute('version', rootSvg.getAttribute('version'));
             svgContainer.setAttribute('xmlns', rootSvg.getAttribute('xmlns'));
             
